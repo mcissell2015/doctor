@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Blank Project</title><meta name="title" content="Blank Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single User Info Saver</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f2f2f2;
+  }
+  h1 {
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #45a049;
+  }
+  #status {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+
+
+
+<h1>My Info Saver</h1>
+
+<form id="infoForm">
+  <label for="name">Name:</label>
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <label for="email">Email:</label>
+  <input type="text" id="email" placeholder="Enter your email">
+
+  <label for="notes">Notes:</label>
+  <textarea id="notes" rows="4" placeholder="Any additional info"></textarea>
+
+  <button type="button" onclick="saveInfo()">Save Info</button>
+  <button type="button" onclick="loadInfo()">Load Info</button>
+  <button type="button" onclick="clearInfo()">Clear Info</button>
+</form>
+
+<div id="status"></div>
+
+<script>
+  // Save the info to localStorage
+  function saveInfo() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const notes = document.getElementById('notes').value;
+
+    const userInfo = {
+      name: name,
+      email: email,
+      notes: notes
+    };
+
+    localStorage.setItem('userInfo', JSON.stringify(userInfo));
+    document.getElementById('status').innerText = 'Information saved!';
+  }
+
+  // Load the info from localStorage
+  function loadInfo() {
+    const storedInfo = localStorage.getItem('userInfo');
+    if (storedInfo) {
+      const userInfo = JSON.parse(storedInfo);
+      document.getElementById('name').value = userInfo.name || '';
+      document.getElementById('email').value = userInfo.email || '';
+      document.getElementById('notes').value = userInfo.notes || '';
+      document.getElementById('status').innerText = 'Information loaded!';
+    } else {
+      document.getElementById('status').innerText = 'No info found.';
+    }
+  }
+
+  // Clear the info from localStorage and form
+  function clearInfo() {
+    localStorage.removeItem('userInfo');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('notes').value = '';
+    document.getElementById('status').innerText = 'Information cleared!';
+  }
+
+  // Optional: Load info automatically when page loads
+  window.onload = loadInfo;
+</script>
+
+
+<script src="./script.js"></script></body></html>
